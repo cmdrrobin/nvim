@@ -7,7 +7,7 @@ local formatters_by_ft = {
   terraform = { 'terraform_fmt' },
   tf = { 'terraform_fmt' },
   ['terraform-vars'] = { 'terraform_fmt' },
-  yaml = { 'yamlfmt' },
+  yaml = { 'prettier', 'yaml_comment_spacing' },
   -- For filetypes without a formatter
   ['_'] = { 'trim_whitespace', 'trim_newlines' },
 }
@@ -45,7 +45,19 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
       formatters_by_ft = formatters_by_ft,
       formatters = {
         -- Require a Prettier configuration file to format.
-        prettier = { require_cwd = true },
+        prettier = {
+          require_cwd = true,
+        },
+        -- Enforce two spaces before inline comments (runs after prettier)
+        yaml_comment_spacing = {
+          format = function(_, _, lines, callback)
+            local out = {}
+            for i, line in ipairs(lines) do
+              out[i] = (line:gsub('(%S) #', '%1  #'))
+            end
+            callback(nil, out)
+          end,
+        },
       },
     })
   end,
