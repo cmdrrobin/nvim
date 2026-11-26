@@ -17,12 +17,13 @@ local ensure_installed = {
   'ruff',
   'shfmt',
   'stylua',
-  'stylua',
   'taplo',
   'terraform-ls',
+  'tflint',
   'ty',
   'typescript-language-server',
   'yaml-language-server',
+  'yamllint',
 }
 
 vim.pack.add({
