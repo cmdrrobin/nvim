@@ -29,11 +29,13 @@ vim.pack.add({
   { src = 'https://github.com/mason-org/mason.nvim', data = { build = 'MasonUpdate', setup = 'mason' } },
 }, { confirm = false })
 
+-- Setup Mason right away, so its bin directory is added to PATH before the
+-- first buffer is loaded and the LSP servers are started.
+require('mason').setup()
+
 vim.api.nvim_create_autocmd('UIEnter', {
   once = true,
   callback = function()
-    require('mason').setup()
-
     local mr = require('mason-registry')
     mr:on('package:install:success', function()
       vim.defer_fn(function()
