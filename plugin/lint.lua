@@ -2,6 +2,7 @@
 local linters_by_ft = {
   markdown = { 'markdownlint-cli2' },
   ansible = { 'ansible_lint' },
+  terraform = { 'tflint' },
   yaml = { 'yamllint' },
 }
 

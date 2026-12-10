@@ -35,7 +35,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     -- Fuzzy find all the symbols in your current document.
     --  Symbols are things like variables, functions, types, etc.
-    map('<leader>ds', '<cmd>Telescope lsp_symbols<CR>', '[D]ocument [S]ymbols')
+    map('<leader>ds', '<cmd>Telescope lsp_document_symbols<CR>', '[D]ocument [S]ymbols')
 
     -- Fuzzy find all the symbols in your current workspace
     --  Similar to document symbols, except searches over your whole project.
@@ -129,6 +129,13 @@ vim.diagnostic.config({
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
   group = vim.api.nvim_create_augroup('cmdrrobin-lsp-config', { clear = true }),
   callback = function()
+    local blink_ok, blink = pcall(require, 'blink.cmp')
+
+    -- When blink is available, enable the blink lsp capabilities
+    if blink_ok then
+      vim.lsp.config('*', { capabilities = blink.get_lsp_capabilities(nil, true) })
+    end
+
     -- Enable LSP for defined filetypes
     -- NOTE: should we enable this when mason-lspconfig is loaded?
     vim.lsp.enable({
