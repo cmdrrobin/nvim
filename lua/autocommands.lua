@@ -23,22 +23,6 @@ vim.api.nvim_create_autocmd({ 'FileType' }, {
   end,
 })
 
--- Add project name to titlebar of terminal
-vim.api.nvim_create_autocmd({ 'BufEnter' }, {
-  pattern = { '' },
-  group = vim.api.nvim_create_augroup('cmdrrobin-projects', { clear = true }),
-  callback = function()
-    local get_project_dir = function()
-      local cwd = vim.fn.getcwd() or ''
-      local project_dir = vim.split(cwd, '/')
-      local project_name = project_dir[#project_dir]
-      return project_name
-    end
-
-    vim.opt.titlestring = get_project_dir()
-  end,
-})
-
 -- When using terminal, remove (relative) numbers
 vim.api.nvim_create_autocmd('TermOpen', {
   group = vim.api.nvim_create_augroup('cmdrrobin-term-open', { clear = true }),
